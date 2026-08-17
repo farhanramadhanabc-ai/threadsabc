@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABC Threads Auto Poster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-wrap">
+        <div class="brand-mark">A</div>
+        <div class="brand-text">
+          <strong>ABC</strong>
+          <span>THREADS<br>AUTO POSTER</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard"><span>▦</span>Dashboard</button>
+        <div class="nav-label">POSTING</div>
+        <button class="nav-item" data-view="create"><span>✎</span>Create Post</button>
+        <button class="nav-item" data-view="schedule"><span>▣</span>Schedule</button>
+        <button class="nav-item" data-view="history"><span>◴</span>History</button>
+        <div class="nav-label">ACCOUNTS</div>
+        <button class="nav-item" data-view="accounts"><span>@</span>Threads Accounts</button>
+        <button class="nav-item" data-view="groups"><span>♧</span>Account Groups</button>
+        <div class="nav-label">ENGAGEMENT</div>
+        <button class="nav-item" data-view="engagement"><span>◎</span>Auto Engagement <b class="pill-new">New</b></button>
+        <div class="nav-label">TOOLS</div>
+        <button class="nav-item" data-view="ai"><span>✧</span>AI Content Generator</button>
+        <button class="nav-item" data-view="ideas"><span>♙</span>Content Ideas</button>
+        <div class="nav-label">SETTINGS</div>
+        <button class="nav-item" data-view="settings"><span>⚙</span>Settings</button>
+      </nav>
+
+      <div class="membership-card">
+        <div class="membership-head"><strong>Membership</strong><span>Active</span></div>
+        <div class="membership-id">ABC-4829137</div>
+        <div class="membership-sub">Always Be Connected</div>
+        <button class="ghost-btn">Lihat Detail <span>›</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn">☰</button>
+        <div class="top-actions">
+          <button class="icon-btn">♢<span class="dot"></span></button>
+          <div class="profile">
+            <div class="avatar">F</div>
+            <div><strong>Farhan Ramadhan</strong><span>ABC-4829137</span></div>
+            <span>⌄</span>
+          </div>
+        </div>
+      </header>
+
+      <section id="dashboard" class="view active-view">
+        <div class="page-head">
+          <h1>Selamat datang, Farhan! <span>👋</span></h1>
+          <p>Kelola posting Threads kamu dengan mudah dan otomatis.</p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon blue">➤</div><div><small>Total Post</small><strong>128</strong><span class="success">+18 dari minggu lalu</span></div></article>
+          <article class="stat-card"><div class="stat-icon green">▣</div><div><small>Scheduled</small><strong>24</strong><span class="linkish">Akan diposting</span></div></article>
+          <article class="stat-card"><div class="stat-icon amber">☵</div><div><small>Engagement</small><strong>1.248</strong><span class="success">Interaksi didapat</span></div></article>
+          <article class="stat-card"><div class="stat-icon cyan">♧</div><div><small>Active Accounts</small><strong>7</strong><span class="success">Semua aktif</span></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel schedule-panel">
+            <div class="panel-head"><div><span class="panel-icon">▣</span><strong>Jadwal Posting Hari Ini</strong></div><button class="ghost-btn small">Lihat Semua</button></div>
+            <div class="schedule-list" id="scheduleList"></div>
+          </section>
+
+          <section class="panel quick-post">
+            <div class="panel-head"><div><span class="panel-icon">ϟ</span><strong>Buat Post Cepat</strong><small>Buat dan posting sekarang juga</small></div><button id="openAi" class="ghost-btn small">✦ Gunakan AI</button></div>
+            <textarea id="quickText" placeholder="Tulis konten Threads kamu di sini..."></textarea>
+            <div class="composer-tools"><span>▧</span><span>#</span><span>☺</span><span class="counter" id="counter">0 / 500</span></div>
+            <div class="composer-actions"><select id="quickAccount"><option value="">Pilih akun Threads</option></select><button class="primary-btn" id="postNow">➤ Post Sekarang <span>✓</span></button></div>
+          </section>
+
+          <section class="panel account-panel">
+            <div class="panel-head"><strong>Status Akun Threads</strong><button class="text-btn">Lihat Semua</button></div>
+            <div class="account-row" id="accountRow"></div>
+          </section>
+
+          <section class="panel performance-panel">
+            <div class="panel-head"><div><span class="panel-icon">≋</span><strong>Performa Minggu Ini</strong></div><span>ⓘ</span></div>
+            <div class="chart-wrap"><svg viewBox="0 0 700 220" preserveAspectRatio="none"><polyline points="0,165 80,130 160,138 240,110 320,70 400,55 480,86 560,82 640,130 700,164" fill="none" stroke="#6c52ff" stroke-width="4"/><line x1="0" y1="180" x2="700" y2="180" stroke="#e9ecf3"/><line x1="0" y1="120" x2="700" y2="120" stroke="#eef1f6"/><line x1="0" y1="60" x2="700" y2="60" stroke="#eef1f6"/></svg><div class="chart-labels"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div></div>
+            <div class="mini-metrics"><div><small>Total Interaksi</small><strong>8.672</strong><span class="success">+24.5%</span></div><div><small>Rata-rata per hari</small><strong>1.239</strong><span class="success">+18.2%</span></div></div>
+          </section>
+
+          <section class="panel ai-panel">
+            <div class="panel-head"><div><span class="panel-icon">ϟ</span><strong>AI Content Generator</strong></div><button class="ghost-btn small" id="openAi2">Buat Konten</button></div>
+            <div class="ai-callout"><span class="spark">✦</span><div><strong>Buat konten menarik dengan AI</strong><p>Dapatkan ide dan konten viral untuk Threads dalam hitungan detik.</p></div><button class="ghost-btn small" id="openAi3">Mulai Generate ✦</button></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="create" class="view"><div class="page-head"><h1>Create Post</h1><p>Buat satu post atau jadwalkan ke beberapa akun Threads.</p></div><div class="panel form-panel"><label>Konten</label><textarea id="createText" maxlength="500" placeholder="Tulis konten Threads..."></textarea><div class="form-grid"><div><label>Pilih akun</label><select multiple id="createAccounts"></select><small class="muted">Tahan Ctrl/Cmd untuk memilih beberapa akun.</small></div><div><label>Mode posting</label><select id="createMode"><option value="now">Post sekarang</option><option value="schedule">Schedule</option></select><div id="scheduleDateWrap" class="hidden-field"><label style="margin-top:12px">Tanggal & jam</label><input id="createScheduledAt" type="datetime-local"></div></div></div><label>Image URL <span class="muted">(opsional)</span></label><input id="createImageUrl" type="url" placeholder="https://.../gambar.jpg"><button class="primary-btn" id="publishCreate" style="margin-top:16px">Publish Post</button><div class="connection-result" id="createResult"></div></div></section>
+
+      <section id="schedule" class="view"><div class="page-head"><h1>Schedule</h1><p>Atur jadwal auto posting per akun.</p></div><div class="panel"><div class="panel-head"><strong>Default Schedule</strong><button class="primary-btn small-primary" id="addSchedule">+ Tambah Jadwal</button></div><div class="schedule-config" id="scheduleConfig"></div></div></section>
+
+      <section id="history" class="view"><div class="page-head"><h1>History</h1><p>Riwayat posting dan status pengiriman.</p></div><div class="panel"><div class="history-table" id="historyTable"></div></div></section>
+
+      <section id="accounts" class="view"><div class="page-head"><h1>Threads Accounts</h1><p>Kelola akun Threads yang terhubung.</p></div><div class="panel"><div class="panel-head"><strong>Connected Accounts</strong><button class="primary-btn small-primary" id="gotoThreadsSetup">+ Tambah Akun</button></div><div id="accountCards" class="account-cards"></div></div></section>
+
+      <section id="groups" class="view"><div class="page-head"><h1>Account Groups</h1><p>Kelompokkan akun untuk posting massal lebih cepat.</p></div><div class="panel empty-state"><div>♧</div><h3>Belum ada grup akun</h3><p>Buat grup seperti “Promo”, “Affiliate”, atau “Brand” untuk memilih banyak akun sekaligus.</p><button class="primary-btn small-primary">Buat Grup</button></div></section>
+
+      <section id="engagement" class="view"><div class="page-head"><h1>Auto Engagement</h1><p>Atur reply otomatis dan interaksi terjadwal.</p></div><div class="panel form-panel"><div class="setting-row"><div><strong>Auto Reply Komentar</strong><p>Balas komentar terbaru pada post milikmu.</p></div><label class="switch"><input type="checkbox" checked><span></span></label></div><div class="setting-row"><div><strong>Auto Comment Target</strong><p>Komentar ke akun target dengan cooldown agar tidak spam.</p></div><label class="switch"><input type="checkbox"><span></span></label></div><div class="form-grid"><div><label>Default Reply</label><input value="Boleh kak, kita saling mutual dulu ya" /></div><div><label>Cooldown</label><select><option>30 menit</option><option>1 jam</option><option>2 jam</option></select></div></div><button class="primary-btn">Simpan Pengaturan</button></div></section>
+
+      <section id="ai" class="view"><div class="page-head"><h1>AI Content Generator</h1><p>Buat konten Threads dengan Gemini.</p></div><div class="panel form-panel"><div class="form-grid"><div><label>Topik / brief</label><textarea id="aiBrief" placeholder="Contoh: Promo ShopeeFood 8.8, diskon 90%..."></textarea></div><div><label>Tone</label><select id="aiTone"><option>FOMO / Urgency</option><option>Soft Selling</option><option>Storytelling</option><option>Informative</option></select><label>Jumlah variasi</label><select><option>3</option><option>5</option></select></div></div><button class="primary-btn" id="generateDemo">✦ Generate dengan Gemini</button><div id="aiOutput" class="ai-output"></div></div></section>
+
+      <section id="ideas" class="view"><div class="page-head"><h1>Content Ideas</h1><p>Inspirasi konten untuk akun promo kamu.</p></div><div class="idea-grid"><article class="idea-card"><span>🔥</span><strong>Promo Hari Ini</strong><p>Ringkas promo terpanas dan tambahkan CTA singkat.</p></article><article class="idea-card"><span>⚡</span><strong>Flash Sale Alert</strong><p>Gunakan urgency untuk promo dengan waktu terbatas.</p></article><article class="idea-card"><span>💡</span><strong>Tips Hemat</strong><p>Konten edukasi singkat yang tetap membawa affiliate.</p></article></div></section>
+
+      <section id="settings" class="view">
+        <div class="page-head"><h1>Settings</h1><p>Hubungkan Gemini dan Threads agar automation siap dipakai.</p></div>
+        <div class="settings-layout">
+          <aside class="settings-tabs"><button class="settings-tab active" data-settings="general">General</button><button class="settings-tab" data-settings="gemini">Setup Gemini</button><button class="settings-tab" data-settings="threads">Setup Threads</button></aside>
+          <div class="panel settings-panel">
+            <div class="settings-page active-settings" id="settings-general"><h2>General</h2><p class="muted">Pengaturan dasar untuk dashboard.</p><div class="form-grid"><div><label>Timezone</label><select><option>Asia/Jakarta (GMT+7)</option></select></div><div><label>Default language</label><select><option>Bahasa Indonesia</option><option>English</option></select></div></div><button class="primary-btn">Simpan</button></div>
+            <div class="settings-page" id="settings-gemini"><div class="settings-title"><div><h2>Setup Gemini</h2><p class="muted">Hubungkan Google Gemini API untuk AI Content Generator.</p></div><span class="status-badge" id="geminiBadge">Belum Terhubung</span></div><div class="form-stack"><div><label>Gemini API Key</label><div class="secret-input"><input id="geminiKey" type="password" placeholder="AIza..."/><button type="button" data-toggle="geminiKey">Lihat</button></div><small>Untuk demo tersimpan di browser. Produksi sebaiknya simpan key di backend/server.</small></div><div><label>Model</label><select id="geminiModel"><option>gemini-3.6-flash</option><option>gemini-3.5-flash</option></select></div><div class="action-row"><button class="ghost-btn" id="testGemini">Test Connection</button><button class="primary-btn" id="saveGemini">Simpan Gemini</button></div><div class="connection-result" id="geminiResult"></div></div></div>
+            <div class="settings-page" id="settings-threads"><div class="settings-title"><div><h2>Setup Threads</h2><p class="muted">Hubungkan akun memakai Threads API access token. Username dan User ID akan dibaca otomatis dari Meta.</p></div><span class="status-badge" id="threadsBadge">0 Akun</span></div><div class="form-stack"><div><label>Threads Access Token</label><div class="secret-input"><input id="threadsToken" type="password" placeholder="Paste access token Threads di sini"/><button type="button" data-toggle="threadsToken">Lihat</button></div><small>Token disimpan terenkripsi di server, bukan localStorage/browser.</small></div><div class="action-row"><button class="ghost-btn" id="testThreads">Test Connection</button><button class="primary-btn" id="saveThreads">+ Hubungkan Akun</button></div><div class="connection-result" id="threadsResult"></div><hr><h3>Akun Terhubung</h3><div id="settingsAccounts" class="connected-list"></div></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
